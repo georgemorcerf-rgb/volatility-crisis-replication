@@ -75,6 +75,15 @@ python 22_extensions.py
 python 24_reference_reruns.py    # robustness with the reference model; 25 is its test
 ```
 
+## Holdout 2017-2019
+
+Rules in `HOLDOUT_PROTOCOL.md`, fixed before the data were downloaded.
+
+```bash
+python 26_download_holdout.py    # ENTSO-E key required
+python 27_holdout.py             # writes results/holdout.txt; 28 is its test
+```
+
 Module names start with a digit, so the scripts load each other with `importlib.import_module`.
 
 ## Model names in the code
