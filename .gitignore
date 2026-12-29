@@ -1,0 +1,16 @@
+# data and outputs (the data have their own terms of use: do not redistribute)
+data/
+results/
+tables/
+*.parquet
+*.parquet.bak
+
+# secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
