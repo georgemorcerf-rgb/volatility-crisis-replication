@@ -125,4 +125,5 @@ be compared.
 | Holdout 2017-2019 | `results/holdout.txt` |
 | Zone diagnostics, overlap and noise in W (exploratory) | `results/diagnostics.txt` |
 
-The other scripts (12 to 20) produce the first-stage specification, without calendar and load.
+The other scripts (12 to 20) produce the first-stage specification, without calendar and load. Their outputs are in
+`reported_results/first_stage/`.
