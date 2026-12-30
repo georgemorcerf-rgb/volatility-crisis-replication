@@ -104,8 +104,9 @@ First-stage scripts (12 to 20):
 
 ## Reported results
 
-`reported_results/` holds the outputs behind the paper (`extensions.txt`, `reference.txt` and the
-reliability figure). Your own runs are written to `results/`, which is not versioned, so the two can
+`reported_results/` holds the outputs behind the paper (`extensions.txt`, `reference.txt`,
+`holdout.txt` and the reliability figure). `holdout_primeira_execucao.txt` is the partial output of the
+first holdout run, which stopped with an error (see Amendment 1 of `HOLDOUT_PROTOCOL.md`). Your own runs are written to `results/`, which is not versioned, so the two can
 be compared.
 
 ## Where the paper's numbers come from
@@ -115,5 +116,6 @@ be compared.
 | Descriptive table | `tables/descriptive.tex` |
 | Main results, thresholds, zones, recalibration | `results/extensions.txt` |
 | Holm correction, controls, networks, years, economic value, calibration, Texas | `results/reference.txt` |
+| Holdout 2017-2019 | `results/holdout.txt` |
 
 The other scripts (12 to 20) produce the first-stage specification, without calendar and load.

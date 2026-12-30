@@ -1,0 +1,230 @@
+
+=== availability: missing load share in the test period ===
+           share
+zone            
+BE       0.00000
+CH       0.00000
+CZ       0.00091
+DE_LU    0.10685
+DK_1     0.00000
+ES       0.00000
+FR       0.00000
+IT_NORD  0.00000
+NL       0.00000
+NO_2     0.00000
+PL       0.00000
+PT       0.00000
+SE_3     0.00091
+
+=== excluded zones ===
+zone
+none
+
+=== q=0.85 | rows without a forecast, removed for all models ===
+      rows
+zone      
+PL      15
+
+=== H1 and H2 ===
+hypothesis           small              large  brier_gain_%    lower    upper      verdict
+        H1    har_cal_load    har_cal_load_nb       0.48375  0.03650  0.93100    confirmed
+        H1    gbm_cal_load    gbm_cal_load_nb       0.46782 -0.24123  1.17687 inconclusive
+        H2 har_cal_load_nb har_cal_load_nb_l2      -0.40607 -0.78540 -0.02674    confirmed
+        H2 gbm_cal_load_nb gbm_cal_load_nb_l2      -0.51683 -1.53350  0.49985    confirmed
+
+=== H3 ===
+hypothesis        small        large  brier_gain_%  brier_p  log_gain_%  log_p       verdict
+        H3 har_cal_load reg_cal_load       0.40945  0.43642    -0.61165 0.3284 not confirmed
+
+=== H4 ===
+zone  predicted_sign  brier_gain_%       p  holm_p       verdict
+  CH               1       1.09460 0.17834 0.71337 not confirmed
+DK_1               1       0.35823 0.32995 0.98985 not confirmed
+  ES              -1      -0.31341 0.48239 0.98985 not confirmed
+  PT              -1      -0.21473 0.61865 0.98985 not confirmed
+
+=== zones ===
+          small              large  brier_gain_%  brier_p  log_gain_%   log_p    zone
+   har_cal_load    har_cal_load_nb       1.68458  0.00416     1.53114 0.00429      BE
+har_cal_load_nb har_cal_load_nb_l2      -0.97328  0.05508    -0.98845 0.01146      BE
+   gbm_cal_load    gbm_cal_load_nb       3.03128  0.04029     3.04255 0.00948      BE
+gbm_cal_load_nb gbm_cal_load_nb_l2      -1.44324  0.38483    -1.36269 0.29649      BE
+   reg_cal_load    reg_cal_load_nb       1.26907  0.01807     3.07575 0.18933      BE
+   har_cal_load    har_cal_load_nb       1.09460  0.17834     0.80172 0.16089      CH
+har_cal_load_nb har_cal_load_nb_l2      -1.29366  0.05510    -0.75873 0.11914      CH
+   gbm_cal_load    gbm_cal_load_nb      -0.51313  0.62944     0.01582 0.98678      CH
+gbm_cal_load_nb gbm_cal_load_nb_l2       0.49286  0.79188    -0.09078 0.95295      CH
+   reg_cal_load    reg_cal_load_nb      -0.26897  0.78761    -0.39128 0.59649      CH
+   har_cal_load    har_cal_load_nb       0.34630  0.46064     0.27802 0.44834      CZ
+har_cal_load_nb har_cal_load_nb_l2       0.04001  0.94086    -0.03132 0.93965      CZ
+   gbm_cal_load    gbm_cal_load_nb       0.68594  0.52688     1.93817 0.07766      CZ
+gbm_cal_load_nb gbm_cal_load_nb_l2      -0.62996  0.63181    -1.56209 0.17898      CZ
+   reg_cal_load    reg_cal_load_nb       0.54517  0.29589     0.67261 0.08890      CZ
+   har_cal_load    har_cal_load_nb       0.34037  0.33274     0.35477 0.24946   DE_LU
+har_cal_load_nb har_cal_load_nb_l2      -0.08053  0.85301     0.00034 0.99922   DE_LU
+   gbm_cal_load    gbm_cal_load_nb       1.79082  0.06875     2.36996 0.00814   DE_LU
+gbm_cal_load_nb gbm_cal_load_nb_l2      -2.08990  0.10839    -2.38968 0.04844   DE_LU
+   reg_cal_load    reg_cal_load_nb      -0.28998  0.51381    -0.17138 0.66102   DE_LU
+   har_cal_load    har_cal_load_nb       0.35823  0.32995     0.46747 0.15195    DK_1
+har_cal_load_nb har_cal_load_nb_l2      -0.41568  0.40476    -0.45018 0.27344    DK_1
+   gbm_cal_load    gbm_cal_load_nb      -0.39471  0.62367    -0.32323 0.69215    DK_1
+gbm_cal_load_nb gbm_cal_load_nb_l2      -0.22325  0.85221    -0.49228 0.68886    DK_1
+   reg_cal_load    reg_cal_load_nb       0.22668  0.35806     0.28639 0.16520    DK_1
+   har_cal_load    har_cal_load_nb      -0.31341  0.48239    -0.36777 0.35191      ES
+har_cal_load_nb har_cal_load_nb_l2      -0.65041  0.21727    -0.61054 0.16734      ES
+   gbm_cal_load    gbm_cal_load_nb      -2.11810  0.13486    -1.78584 0.11432      ES
+gbm_cal_load_nb gbm_cal_load_nb_l2      -0.58949  0.69620    -0.23757 0.87842      ES
+   reg_cal_load    reg_cal_load_nb      -0.72062  0.36281     2.30310 0.48763      ES
+   har_cal_load    har_cal_load_nb       0.94178  0.09726     0.89303 0.06540      FR
+har_cal_load_nb har_cal_load_nb_l2      -1.49372  0.02375    -1.08113 0.02260      FR
+   gbm_cal_load    gbm_cal_load_nb       0.04804  0.97181     0.59445 0.58630      FR
+gbm_cal_load_nb gbm_cal_load_nb_l2       1.30108  0.40269     0.52228 0.68013      FR
+   reg_cal_load    reg_cal_load_nb       0.10561  0.87115     0.02689 0.95999      FR
+   har_cal_load    har_cal_load_nb       0.49237  0.50572     0.57577 0.30812 IT_NORD
+har_cal_load_nb har_cal_load_nb_l2      -0.27882  0.50351    -0.36048 0.29593 IT_NORD
+   gbm_cal_load    gbm_cal_load_nb       0.26916  0.82656     0.45612 0.64941 IT_NORD
+gbm_cal_load_nb gbm_cal_load_nb_l2      -1.19156  0.48455    -0.90039 0.56100 IT_NORD
+   reg_cal_load    reg_cal_load_nb       0.94978  0.16551     0.86808 0.09234 IT_NORD
+   har_cal_load    har_cal_load_nb       0.74660  0.20415     0.58361 0.18559      NL
+har_cal_load_nb har_cal_load_nb_l2      -0.54988  0.24366    -0.75843 0.07097      NL
+   gbm_cal_load    gbm_cal_load_nb       1.51015  0.24448     0.89166 0.44296      NL
+gbm_cal_load_nb gbm_cal_load_nb_l2      -2.81143  0.13193    -2.74856 0.11622      NL
+   reg_cal_load    reg_cal_load_nb       0.11641  0.85410     0.02205 0.96527      NL
+   har_cal_load    har_cal_load_nb       0.35793  0.38993     0.35736 0.33067    NO_2
+har_cal_load_nb har_cal_load_nb_l2      -0.02815  0.91810    -0.22403 0.43352    NO_2
+   gbm_cal_load    gbm_cal_load_nb       0.07612  0.94422     1.41318 0.32268    NO_2
+gbm_cal_load_nb gbm_cal_load_nb_l2       0.02991  0.97764     0.48997 0.65386    NO_2
+   reg_cal_load    reg_cal_load_nb       0.22464  0.51844    -0.04981 0.87108    NO_2
+   har_cal_load    har_cal_load_nb       0.85772  0.03927     0.90993 0.01137      PL
+har_cal_load_nb har_cal_load_nb_l2       0.45996  0.10463     0.41245 0.06678      PL
+   gbm_cal_load    gbm_cal_load_nb       1.14868  0.33508     0.69732 0.54835      PL
+gbm_cal_load_nb gbm_cal_load_nb_l2      -1.51203  0.30195    -1.20465 0.38906      PL
+   reg_cal_load    reg_cal_load_nb       0.51406  0.16181     0.37791 0.25567      PL
+   har_cal_load    har_cal_load_nb      -0.21473  0.61865     0.07816 0.84506      PT
+har_cal_load_nb har_cal_load_nb_l2      -0.37664  0.33191    -0.70033 0.06331      PT
+   gbm_cal_load    gbm_cal_load_nb      -1.11019  0.39354    -1.22309 0.24914      PT
+gbm_cal_load_nb gbm_cal_load_nb_l2       2.25920  0.11449     1.32458 0.37283      PT
+   reg_cal_load    reg_cal_load_nb      -1.40784  0.25977    -0.73739 0.48114      PT
+   har_cal_load    har_cal_load_nb      -0.61820  0.23390    -0.26121 0.56123    SE_3
+har_cal_load_nb har_cal_load_nb_l2      -0.23779  0.56544    -0.09507 0.79209    SE_3
+   gbm_cal_load    gbm_cal_load_nb       0.29680  0.81267     0.19110 0.88239    SE_3
+gbm_cal_load_nb gbm_cal_load_nb_l2       0.99663  0.44317     0.85397 0.45389    SE_3
+   reg_cal_load    reg_cal_load_nb      -0.09307  0.75893    -0.13119 0.60910    SE_3
+
+=== years ===
+          small              large  brier_gain_%  brier_p  log_gain_%   log_p  year
+   har_cal_load    har_cal_load_nb       0.01463  0.88105    -0.03443 0.66610  2017
+har_cal_load_nb har_cal_load_nb_l2      -1.36095  0.02223    -1.31794 0.01053  2017
+   gbm_cal_load    gbm_cal_load_nb       0.15386  0.86163     1.24601 0.14692  2017
+gbm_cal_load_nb gbm_cal_load_nb_l2       0.38193  0.66293     0.11717 0.88561  2017
+   reg_cal_load    reg_cal_load_nb      -0.44402  0.29602     0.02378 0.97352  2017
+   har_cal_load    har_cal_load_nb       1.09720  0.05143     0.97229 0.03656  2018
+har_cal_load_nb har_cal_load_nb_l2       0.02981  0.87501     0.00613 0.96801  2018
+   gbm_cal_load    gbm_cal_load_nb       0.92068  0.15308     1.00776 0.13034  2018
+gbm_cal_load_nb gbm_cal_load_nb_l2      -1.72097  0.13076    -1.77597 0.07910  2018
+   reg_cal_load    reg_cal_load_nb       0.73843  0.13754     1.00563 0.08117  2018
+   har_cal_load    har_cal_load_nb       0.05694  0.89545     0.39895 0.28834  2019
+har_cal_load_nb har_cal_load_nb_l2       0.09070  0.77211     0.04204 0.87592  2019
+   gbm_cal_load    gbm_cal_load_nb       0.10920  0.87133    -0.28374 0.63095  2019
+gbm_cal_load_nb gbm_cal_load_nb_l2       0.33367  0.68827     0.09119 0.91525  2019
+   reg_cal_load    reg_cal_load_nb      -0.09605  0.76514     0.12147 0.67056  2019
+
+=== q=0.85 | rows 13782 | crises 0.159 | metrics ===
+                      brier  log_loss      auc  mcs_brier  mcs_log
+persistence         0.11377   0.37842  0.71575     0.0000   0.0000
+har                 0.10564   0.34595  0.81909     0.0292   0.1080
+har_cal             0.10244   0.33677  0.82874     0.6282   0.6248
+har_cal_nb          0.10198   0.33507  0.83094     0.9746   0.8154
+har_cal_load        0.10245   0.33645  0.82875     0.6282   0.8154
+har_cal_load_nb     0.10196   0.33480  0.83086     0.9746   1.0000
+har_cal_load_nb_l2  0.10235   0.33607  0.82926     0.6282   0.8154
+gbm                 0.10637   0.34634  0.81391     0.0282   0.1080
+gbm_cal_load        0.10640   0.34792  0.81518     0.0292   0.1080
+gbm_cal_load_nb     0.10590   0.34527  0.81712     0.0292   0.1080
+gbm_cal_load_nb_l2  0.10645   0.34755  0.81374     0.0292   0.1080
+reg_cal_load        0.10208   0.33858  0.83451     0.9746   0.4158
+reg_cal_load_nb     0.10193   0.33711  0.83584     1.0000   0.8154
+
+=== q=0.85 | rows 13782 | crises 0.159 | DM ===
+          small              large  brier_gain_%  brier_p  log_gain_%   log_p
+            har            har_cal       3.00119  0.00091     2.63823 0.00116
+        har_cal         har_cal_nb       0.45977  0.10437     0.50842 0.02650
+        har_cal       har_cal_load      -0.00247  0.99212     0.10190 0.66150
+   har_cal_load    har_cal_load_nb       0.48375  0.07520     0.49651 0.02691
+har_cal_load_nb har_cal_load_nb_l2      -0.40607  0.07824    -0.40682 0.04032
+            gbm       gbm_cal_load      -0.03149  0.98118    -0.43198 0.73505
+   gbm_cal_load    gbm_cal_load_nb       0.46782  0.27777     0.74770 0.08095
+gbm_cal_load_nb gbm_cal_load_nb_l2      -0.51683  0.40302    -0.65888 0.23750
+   har_cal_load       gbm_cal_load      -3.83028  0.00702    -3.35197 0.01003
+   har_cal_load       reg_cal_load       0.40945  0.43642    -0.61165 0.32840
+   reg_cal_load    reg_cal_load_nb       0.14171  0.59871     0.44888 0.18725
+
+=== q=0.8 | rows without a forecast, removed for all models ===
+      rows
+zone      
+PL      15
+
+=== q=0.8 | rows 13782 | crises 0.216 | metrics ===
+                      brier  log_loss      auc  mcs_brier  mcs_log
+persistence         0.13846   0.44500  0.73897     0.0000   0.0000
+har                 0.12958   0.40938  0.81612     0.0394   0.1376
+har_cal             0.12591   0.39981  0.82410     0.2812   0.6992
+har_cal_nb          0.12577   0.39891  0.82518     0.2812   0.9868
+har_cal_load        0.12591   0.39972  0.82404     0.2812   0.6992
+har_cal_load_nb     0.12578   0.39891  0.82497     0.2812   1.0000
+har_cal_load_nb_l2  0.12623   0.40006  0.82386     0.0394   0.6992
+gbm                 0.13032   0.40854  0.81294     0.0328   0.1708
+gbm_cal_load        0.13042   0.41073  0.81298     0.0394   0.1506
+gbm_cal_load_nb     0.13051   0.41053  0.81230     0.0394   0.1708
+gbm_cal_load_nb_l2  0.13100   0.41185  0.81056     0.0328   0.1376
+reg_cal_load        0.12464   0.40212  0.83143     1.0000   0.5158
+reg_cal_load_nb     0.12479   0.40180  0.83202     0.6576   0.6992
+
+=== q=0.8 | rows 13782 | crises 0.216 | DM ===
+          small              large  brier_gain_%  brier_p  log_gain_%   log_p
+            har            har_cal       2.80058  0.00144     2.31713 0.00244
+        har_cal         har_cal_nb       0.11481  0.58208     0.22451 0.16380
+        har_cal       har_cal_load       0.00516  0.98124     0.02465 0.89000
+   har_cal_load    har_cal_load_nb       0.10869  0.58228     0.20276 0.18896
+har_cal_load_nb har_cal_load_nb_l2      -0.39181  0.02592    -0.31094 0.02892
+            gbm       gbm_cal_load      -0.14873  0.91549    -0.59223 0.63420
+   gbm_cal_load    gbm_cal_load_nb      -0.07797  0.84479     0.03232 0.92786
+gbm_cal_load_nb gbm_cal_load_nb_l2      -0.33491  0.55629    -0.27650 0.57321
+   har_cal_load       gbm_cal_load      -3.63422  0.01019    -2.78384 0.02844
+   har_cal_load       reg_cal_load       1.05098  0.04705    -0.59131 0.33107
+   reg_cal_load    reg_cal_load_nb      -0.10348  0.66651     0.09107 0.68809
+
+=== q=0.9 | rows without a forecast, removed for all models ===
+      rows
+zone      
+PL      15
+
+=== q=0.9 | rows 13782 | crises 0.106 | metrics ===
+                      brier  log_loss      auc  mcs_brier  mcs_log
+persistence         0.08307   0.29485  0.70783     0.0012   0.0000
+har                 0.07908   0.27195  0.82186     0.0626   0.0368
+har_cal             0.07667   0.26425  0.83158     0.6076   0.6862
+har_cal_nb          0.07636   0.26303  0.83368     1.0000   1.0000
+har_cal_load        0.07683   0.26428  0.83110     0.6076   0.6862
+har_cal_load_nb     0.07650   0.26309  0.83315     0.6076   0.9552
+har_cal_load_nb_l2  0.07677   0.26411  0.83146     0.6076   0.6862
+gbm                 0.07994   0.27489  0.81068     0.0450   0.0368
+gbm_cal_load        0.08065   0.27910  0.80765     0.0450   0.0138
+gbm_cal_load_nb     0.08094   0.27932  0.80559     0.0282   0.0138
+gbm_cal_load_nb_l2  0.08014   0.27846  0.80476     0.0626   0.0368
+reg_cal_load        0.07721   0.26693  0.83477     0.6076   0.2538
+reg_cal_load_nb     0.07724   0.26673  0.83622     0.5990   0.3236
+
+=== q=0.9 | rows 13782 | crises 0.106 | DM ===
+          small              large  brier_gain_%  brier_p  log_gain_%   log_p
+            har            har_cal       3.02422  0.00438     2.80574 0.00456
+        har_cal         har_cal_nb       0.42464  0.17791     0.46607 0.08242
+        har_cal       har_cal_load      -0.19363  0.52117    -0.00410 0.98850
+   har_cal_load    har_cal_load_nb       0.43688  0.14168     0.45529 0.07720
+har_cal_load_nb har_cal_load_nb_l2      -0.37292  0.16776    -0.40969 0.08709
+            gbm       gbm_cal_load      -1.05658  0.54786    -1.62691 0.34517
+   gbm_cal_load    gbm_cal_load_nb      -0.39208  0.39190    -0.12715 0.78526
+gbm_cal_load_nb gbm_cal_load_nb_l2       1.10132  0.17121     0.40934 0.61618
+   har_cal_load       gbm_cal_load      -5.11951  0.00598    -5.66175 0.00045
+   har_cal_load       reg_cal_load      -0.44636  0.47105    -0.97087 0.17819
+   reg_cal_load    reg_cal_load_nb      -0.04939  0.87269     0.06922 0.76714
