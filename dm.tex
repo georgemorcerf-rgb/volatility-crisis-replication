@@ -1,0 +1,22 @@
+\begin{tabular}{llrrr}
+\toprule
+Scenario & Comparison & Brier gain (\%) & DM & $p$ \\
+\midrule
+$q=0.85$ (main) & Logit-HAR $\to$ Logit-HAR + N & -0.42 & -1.18 & 0.238 \\
+$q=0.85$ (main) & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.26 & -2.23 & 0.026 \\
+$q=0.85$ (main) & HistGBM $\to$ HistGBM + N & 1.08 & 2.59 & 0.010 \\
+$q=0.85$ (main) & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.30 & -1.00 & 0.315 \\
+$q=0.80$ & Logit-HAR $\to$ Logit-HAR + N & 0.06 & 0.21 & 0.837 \\
+$q=0.80$ & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.23 & -1.52 & 0.129 \\
+$q=0.80$ & HistGBM $\to$ HistGBM + N & 0.67 & 1.79 & 0.073 \\
+$q=0.80$ & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.71 & -2.26 & 0.024 \\
+$q=0.90$ & Logit-HAR $\to$ Logit-HAR + N & -1.15 & -2.54 & 0.011 \\
+$q=0.90$ & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.13 & -1.37 & 0.170 \\
+$q=0.90$ & HistGBM $\to$ HistGBM + N & 0.19 & 0.41 & 0.679 \\
+$q=0.90$ & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & 0.07 & 0.20 & 0.838 \\
+No carbon proxy & Logit-HAR $\to$ Logit-HAR + N & -0.42 & -1.18 & 0.238 \\
+No carbon proxy & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.26 & -2.23 & 0.026 \\
+No carbon proxy & HistGBM $\to$ HistGBM + N & 1.05 & 2.48 & 0.013 \\
+No carbon proxy & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.01 & -0.04 & 0.970 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,31 @@
+\begin{tabular}{rlrr}
+\toprule
+$C$ & Comparison & Loss reduction ($\times 10^{3}$) & 90\% CI \\
+\midrule
+0.05 & Persistence $\to$ Logit-HAR & 10.10 & [7.77, 12.32] \\
+0.05 & Logit-HAR $\to$ Logit-HAR + N & -0.08 & [-0.80, 0.62] \\
+0.05 & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & 0.08 & [-0.17, 0.30] \\
+0.05 & HistGBM $\to$ HistGBM + N & 0.43 & [-0.70, 1.56] \\
+0.05 & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.02 & [-0.71, 0.63] \\
+0.10 & Persistence $\to$ Logit-HAR & 24.74 & [19.72, 29.76] \\
+0.10 & Logit-HAR $\to$ Logit-HAR + N & -1.10 & [-2.03, -0.22] \\
+0.10 & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.12 & [-0.49, 0.28] \\
+0.10 & HistGBM $\to$ HistGBM + N & 1.44 & [0.05, 2.81] \\
+0.10 & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.10 & [-0.94, 0.72] \\
+0.15 & Persistence $\to$ Logit-HAR & 12.93 & [8.93, 17.19] \\
+0.15 & Logit-HAR $\to$ Logit-HAR + N & 0.31 & [-0.77, 1.26] \\
+0.15 & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.08 & [-0.50, 0.36] \\
+0.15 & HistGBM $\to$ HistGBM + N & 1.02 & [-0.16, 2.30] \\
+0.15 & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.41 & [-1.35, 0.42] \\
+0.20 & Persistence $\to$ Logit-HAR & 7.41 & [4.20, 10.82] \\
+0.20 & Logit-HAR $\to$ Logit-HAR + N & 0.07 & [-0.99, 1.03] \\
+0.20 & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.52 & [-1.06, -0.01] \\
+0.20 & HistGBM $\to$ HistGBM + N & 1.06 & [-0.03, 2.12] \\
+0.20 & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & 0.00 & [-0.99, 1.05] \\
+0.30 & Persistence $\to$ Logit-HAR & 2.18 & [-0.13, 4.36] \\
+0.30 & Logit-HAR $\to$ Logit-HAR + N & 0.90 & [-0.32, 2.11] \\
+0.30 & Logit-HAR + N $\to$ Logit-HAR + N + $\lambda_2$ & -0.56 & [-1.02, -0.10] \\
+0.30 & HistGBM $\to$ HistGBM + N & 0.97 & [-0.17, 2.17] \\
+0.30 & HistGBM + N $\to$ HistGBM + N + $\lambda_2$ & -0.45 & [-1.45, 0.56] \\
+\bottomrule
+\end{tabular}
