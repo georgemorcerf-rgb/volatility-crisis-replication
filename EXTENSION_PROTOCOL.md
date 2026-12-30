@@ -46,3 +46,24 @@ Written after the results of `22_extensions.py` and before any result of `24_ref
 4. Texas is used as an external check of the regression result, with calendar but no load forecast:
    logit and regression with HAR and calendar, q = 0.85. It is confirmed only if the regression gain
    is positive with p < 0.05 for both Brier score and log loss. q = 0.80 and 0.90 are reported.
+
+## Addendum 2 (2026-12-30): exploratory diagnostics
+
+Written after all results, including the 2017-2019 holdout, were known, and before
+`29_diagnostics.py` was run. Both analyses are exploratory and answer referee-type questions.
+They do not change any earlier verdict. Sample 2023-2026, q = 0.85.
+
+**A. Calibration and economic value by zone**, from the saved forecasts of `22_extensions.py`.
+The reference action is the better constant action given each zone's own crisis frequency in the
+test period. Loss differences against the reference logit have 90% moving block bootstrap intervals,
+not adjusted for multiplicity, so about one in ten would exclude zero by chance.
+
+**B. Why the neighbour signal adds little.**
+- Redundancy: the share of the variance of the signal explained, zone by zone, by the zone's own
+  HAR, calendar and load predictors. Reported descriptively, without a threshold.
+- Estimation noise in W: two signals that depend less on a noisy W replace the 7-day one, namely
+  correlation weights over the previous 365 days (fewer at the start of the sample) and equal weights
+  for all other zones. Logit and tree with calendar and load, same test rows.
+- Reading: noise in W is supported as an explanation only if a replacement gives a positive Brier
+  gain over the reference model of the same class with p < 0.05. Otherwise there is no evidence
+  that noise is the reason.

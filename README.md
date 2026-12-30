@@ -84,6 +84,12 @@ python 26_download_holdout.py    # ENTSO-E key required
 python 27_holdout.py             # writes results/holdout.txt; 28 is its test
 ```
 
+## Exploratory diagnostics (Addendum 2 of EXTENSION_PROTOCOL.md)
+
+```bash
+python 29_diagnostics.py         # after 22_extensions.py; writes results/diagnostics.txt; 30 is its test
+```
+
 Module names start with a digit, so the scripts load each other with `importlib.import_module`.
 
 ## Model names in the code
@@ -105,7 +111,7 @@ First-stage scripts (12 to 20):
 ## Reported results
 
 `reported_results/` holds the outputs behind the paper (`extensions.txt`, `reference.txt`,
-`holdout.txt` and the reliability figure). `holdout_primeira_execucao.txt` is the partial output of the
+`holdout.txt`, `diagnostics.txt` and the reliability figure). `holdout_primeira_execucao.txt` is the partial output of the
 first holdout run, which stopped with an error (see Amendment 1 of `HOLDOUT_PROTOCOL.md`). Your own runs are written to `results/`, which is not versioned, so the two can
 be compared.
 
@@ -117,5 +123,6 @@ be compared.
 | Main results, thresholds, zones, recalibration | `results/extensions.txt` |
 | Holm correction, controls, networks, years, economic value, calibration, Texas | `results/reference.txt` |
 | Holdout 2017-2019 | `results/holdout.txt` |
+| Zone diagnostics, overlap and noise in W (exploratory) | `results/diagnostics.txt` |
 
 The other scripts (12 to 20) produce the first-stage specification, without calendar and load.
