@@ -47,3 +47,18 @@ No controls. Primary quantile q = 0.85; q = 0.80 and 0.90 are reported.
 
 All results are reported, whatever they are. The first complete run of `27_holdout.py` is the one
 reported. If a programming error is found, the correction and both sets of results are disclosed.
+
+## Amendment 1 (2026-12-30): zone without training observations
+
+The first run of `27_holdout.py` stopped with an error after writing part of `results/holdout.txt`.
+That partial output had not been opened when this amendment was written; only the location of the
+missing forecasts was inspected.
+
+- Cause: PL had no training observation in March 2017, so the regression had no residual for it
+  and returned no probability (15 zone-days, 17 to 31 March 2017, q = 0.85).
+- Correction: a zone-day without a forecast from every model is removed for all models. The number
+  removed is reported for each quantile.
+- No model, predictor, hypothesis or decision rule changes.
+
+The partial output of the first run is kept as `holdout_primeira_execucao.txt` and will be
+published with the final results.

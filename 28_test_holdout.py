@@ -24,6 +24,7 @@ def test_holdout_end_to_end(tmp_path):
     load["DE_AT_LU"] = 3000 + series(50, 5, end="2018-09-30 21:00")
     load["DE_LU"] = 2000 + series(51, 5, start="2018-09-30 22:00")
     load["PT"] = load["PT"].loc[:"2018-10-15"]              # mostly missing in the test period
+    load["PL"] = load["PL"].loc["2018-10-15":]                  # no training row at the first test month
     x.main(prices, load, out_dir=tmp_path, start="2018-07-01", end="2018-12-31", first_date="2018-11-01")
     assert list(d.ZONES) == zones and list(e.ZONES) == zones          # zone list restored
     text = (tmp_path / "holdout.txt").read_text(encoding="utf-8")
@@ -32,6 +33,10 @@ def test_holdout_end_to_end(tmp_path):
     assert "not testable" in text                                     # PT excluded
     pred = pd.read_parquet(tmp_path / "predictions_holdout_q85.parquet")
     assert set(pred.index.get_level_values("zone")) == set(h.HOLDOUT_ZONES) - {"PT"}
+    assert pred.notna().all().all()
+    poland = pred.xs("PL", level="zone").index
+    assert poland.min() == pd.Timestamp("2018-12-01")          # November removed for every model
+    assert "removed for all models" in text
 
 
 def test_load_features_do_not_cross_the_german_split():

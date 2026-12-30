@@ -105,6 +105,17 @@ def zone_tests(pred):
     return t
 
 
+def common_rows(pred):
+    """Amendment 1: a zone-day is evaluated only if every model has a forecast for it.
+
+    A forecast is missing only when the regression has no training residual for a zone.
+    """
+    missing = pred.isna().any()
+    assert set(missing[missing].index) <= {"reg_cal_load", "reg_cal_load_nb"}, "unexpected missing forecasts"
+    dropped = pred[pred.isna().any(axis=1)]
+    return pred.drop(dropped.index), dropped.groupby(level="zone").size()
+
+
 def main(prices, load, out_dir=Path("results"), start=h.START, end=h.END, first_date=TEST_FIRST,
          quantiles=(0.85, 0.80, 0.90)):
     out_dir.mkdir(exist_ok=True)
@@ -125,9 +136,10 @@ def main(prices, load, out_dir=Path("results"), start=h.START, end=h.END, first_
         show("excluded zones", pd.DataFrame({"zone": excluded or ["none"]}))
 
         for q in quantiles:
-            pred = e.walk_forward(data, q, first_date=first_date)
+            pred, dropped = common_rows(e.walk_forward(data, q, first_date=first_date))
             pred.to_parquet(out_dir / f"predictions_holdout_q{int(q * 100)}.parquet")
             title = f"q={q} | rows {len(pred)} | crises {pred['crisis'].mean():.3f}"
+            show(f"q={q} | rows without a forecast, removed for all models", dropped.to_frame("rows"), True)
             if q == 0.85:
                 show("H1 and H2", margin_tests(pred))
                 show("H3", regression_test(pred))
